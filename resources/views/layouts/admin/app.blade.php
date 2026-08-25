@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('title', 'Dashboard Admin - PT Primer Agro Lestari')</title>
-
+    <link rel="icon" type="image/png" href="{{ asset('images/logo/favicon.png') }}">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="bg-[#eef4e6] text-[#173c2a] antialiased">
