@@ -8,7 +8,6 @@ php artisan migrate --force
 
 php artisan optimize:clear
 
-php artisan storage:link || true
 
 php artisan config:cache
 php artisan event:cache
