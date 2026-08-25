@@ -127,9 +127,7 @@ class MidtransService
         |
         */
 
-        $finishUrl =
-            'https://entire-disprove-gender.ngrok-free.dev/pelanggan/orders/'
-            .$order->id;
+        $finishUrl = url('/pelanggan/orders/'.$order->id);
 
         $params = [
             'transaction_details' => [
