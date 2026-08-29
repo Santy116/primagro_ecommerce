@@ -83,9 +83,39 @@
             </nav>
 
                 <div class="flex items-center gap-2 sm:gap-3">
-                @if ($isPelanggan)
-                    <x-public.cart-dropdown />
-                @endif
+@if ($isPelanggan)
+    <x-public.cart-dropdown />
+@else
+    @guest
+        <a
+            href="{{ route('login') }}"
+            class="relative inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#dfe9c7] bg-white text-[#254832] transition hover:border-[#8fb339] hover:bg-[#eaf1dc] hover:text-[#6f8f2a] sm:h-11 sm:w-11"
+            aria-label="Keranjang"
+            title="Masuk untuk menggunakan keranjang"
+        >
+            <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="h-5 w-5"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="1.8"
+            >
+                <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M2.25 3h1.5l2.4 12.15a2.25 2.25 0 0 0 2.2 1.8h8.72a2.25 2.25 0 0 0 2.18-1.7L21 7.5H5.25"
+                />
+
+                <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M9 20.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0ZM18 20.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z"
+                />
+            </svg>
+        </a>
+    @endguest
+@endif
 
             @if ($isPelanggan)
                 <x-notification-dropdown variant="public" />
