@@ -27,8 +27,12 @@
     $isAvailable = $product->status === 'aktif'
         && $stockQuantity > 0;
 
-    $canShop = ! auth()->check()
-        || auth()->user()->role === 'pelanggan';
+$isGuest = ! auth()->check();
+
+$isPelanggan = auth()->check()
+    && auth()->user()->role === 'pelanggan';
+
+$showCartAction = $isGuest || $isPelanggan;
 @endphp
 
 <article {{ $attributes->merge([
@@ -113,7 +117,7 @@
                 </div>
             </div>
 
-            <div class="{{ $canShop ? 'grid grid-cols-[minmax(0,1fr)_42px] gap-2 sm:grid-cols-2' : '' }}">
+            <div class="{{ $showCartAction ? 'grid grid-cols-[minmax(0,1fr)_42px] gap-2 sm:grid-cols-2' : '' }}">
                 <a
                     href="{{ route('products.detail', $product->slug) }}"
                     class="inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-full border border-[#8fb339] bg-white px-3 text-xs font-bold text-[#6f8f2a] transition hover:bg-[#eaf1dc] sm:h-11 sm:text-sm"
@@ -127,81 +131,114 @@
                     </span>
                 </a>
 
-                @if ($canShop)
-                    @if ($isAvailable)
-                        <form
-                            method="POST"
-                            action="{{ route('cart.items.store') }}"
-                        >
-                            @csrf
+                @if ($showCartAction)
+    @if ($isAvailable)
+        @if ($isPelanggan)
+            <form
+                method="POST"
+                action="{{ route('cart.items.store') }}"
+            >
+                @csrf
 
-                            <input
-                                type="hidden"
-                                name="product_id"
-                                value="{{ $product->id }}"
-                            >
+                <input
+                    type="hidden"
+                    name="product_id"
+                    value="{{ $product->id }}"
+                >
 
-                            <input
-                                type="hidden"
-                                name="quantity"
-                                value="1"
-                            >
+                <input
+                    type="hidden"
+                    name="quantity"
+                    value="1"
+                >
 
-                            <button
-                                type="submit"
-                                class="inline-flex h-10 w-full items-center justify-center gap-2 rounded-full bg-[#8fb339] px-2 text-xs font-bold text-white shadow-sm transition hover:bg-[#789b2f] sm:h-11 sm:px-4 sm:text-sm"
-                                title="Tambah ke Keranjang"
-                            >
-                                <svg
-                                    xmlns="http://www.w3.org/2000/svg"
-                                    class="h-4 w-4 shrink-0"
-                                    fill="none"
-                                    viewBox="0 0 24 24"
-                                    stroke="currentColor"
-                                    stroke-width="2"
-                                >
-                                    <path
-                                        stroke-linecap="round"
-                                        stroke-linejoin="round"
-                                        d="M2.25 3h1.5l2.4 12.15a2.25 2.25 0 0 0 2.2 1.8h8.72a2.25 2.25 0 0 0 2.18-1.7L21 7.5H5.25"
-                                    />
+                <button
+                    type="submit"
+                    class="inline-flex h-10 w-full items-center justify-center gap-2 rounded-full bg-[#8fb339] px-2 text-xs font-bold text-white shadow-sm transition hover:bg-[#789b2f] sm:h-11 sm:px-4 sm:text-sm"
+                    title="Tambah ke Keranjang"
+                >
+                    <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        class="h-4 w-4 shrink-0"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                        stroke-width="2"
+                    >
+                        <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            d="M2.25 3h1.5l2.4 12.15a2.25 2.25 0 0 0 2.2 1.8h8.72a2.25 2.25 0 0 0 2.18-1.7L21 7.5H5.25"
+                        />
 
-                                    <path
-                                        stroke-linecap="round"
-                                        stroke-linejoin="round"
-                                        d="M12 9v6m3-3H9"
-                                    />
-                                </svg>
+                        <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            d="M12 9v6m3-3H9"
+                        />
+                    </svg>
 
-                                <span class="hidden sm:inline">
-                                    Keranjang
-                                </span>
-                            </button>
-                        </form>
-                    @else
-                        <button
-                            type="button"
-                            disabled
-                            class="inline-flex h-10 w-full cursor-not-allowed items-center justify-center rounded-full bg-[#e3e8dc] text-xs font-bold text-[#8b9582] sm:h-11"
-                            title="Stok Habis"
-                        >
-                            <svg
-                                xmlns="http://www.w3.org/2000/svg"
-                                class="h-4 w-4"
-                                fill="none"
-                                viewBox="0 0 24 24"
-                                stroke="currentColor"
-                                stroke-width="2"
-                            >
-                                <path
-                                    stroke-linecap="round"
-                                    stroke-linejoin="round"
-                                    d="M2.25 3h1.5l2.4 12.15a2.25 2.25 0 0 0 2.2 1.8h8.72a2.25 2.25 0 0 0 2.18-1.7L21 7.5H5.25"
-                                />
-                            </svg>
-                        </button>
-                    @endif
-                @endif
+                    <span class="hidden sm:inline">
+                        Keranjang
+                    </span>
+                </button>
+            </form>
+        @else
+            <a
+                href="{{ route('login') }}"
+                class="inline-flex h-10 w-full items-center justify-center gap-2 rounded-full bg-[#8fb339] px-2 text-xs font-bold text-white shadow-sm transition hover:bg-[#789b2f] sm:h-11 sm:px-4 sm:text-sm"
+                title="Masuk untuk menambahkan ke keranjang"
+            >
+                <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="h-4 w-4 shrink-0"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="2"
+                >
+                    <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="M2.25 3h1.5l2.4 12.15a2.25 2.25 0 0 0 2.2 1.8h8.72a2.25 2.25 0 0 0 2.18-1.7L21 7.5H5.25"
+                    />
+
+                    <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="M12 9v6m3-3H9"
+                    />
+                </svg>
+
+                <span class="hidden sm:inline">
+                    Keranjang
+                </span>
+            </a>
+        @endif
+    @else
+        <button
+            type="button"
+            disabled
+            class="inline-flex h-10 w-full cursor-not-allowed items-center justify-center rounded-full bg-[#e3e8dc] text-xs font-bold text-[#8b9582] sm:h-11"
+            title="Stok Habis"
+        >
+            <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="h-4 w-4"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="2"
+            >
+                <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M2.25 3h1.5l2.4 12.15a2.25 2.25 0 0 0 2.2 1.8h8.72a2.25 2.25 0 0 0 2.18-1.7L21 7.5H5.25"
+                />
+            </svg>
+        </button>
+    @endif
+@endif
             </div>
         </div>
     </div>

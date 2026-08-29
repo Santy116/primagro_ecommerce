@@ -5,7 +5,6 @@ namespace App\Http\Controllers\Auth;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\LoginRequest;
 use App\Services\ActivityLogger;
-use App\Services\CartService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -19,10 +18,8 @@ class AuthenticatedSessionController extends Controller
     }
 
     public function store(
-        LoginRequest $request,
-        CartService $cartService
+    LoginRequest $request
     ): RedirectResponse {
-        $guestCartToken = $cartService->guestToken();
 
         $request->authenticate();
 
@@ -46,10 +43,6 @@ class AuthenticatedSessionController extends Controller
             $request->session()->invalidate();
             $request->session()->regenerateToken();
 
-            $cartService->restoreGuestToken(
-                $guestCartToken
-            );
-
             return redirect()
                 ->route('login')
                 ->withErrors([
@@ -58,10 +51,6 @@ class AuthenticatedSessionController extends Controller
         }
 
         $request->session()->regenerate();
-
-        if ($user->role === 'pelanggan') {
-            $cartService->mergeGuestCartInto($user);
-        }
 
         ActivityLogger::log(
             activity: 'login_berhasil',

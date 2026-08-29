@@ -26,8 +26,7 @@ class RegisteredUserController extends Controller
      * @throws ValidationException
      */
     public function store(
-        Request $request,
-        CartService $cartService
+        Request $request
     ): RedirectResponse {
         $validated = $request->validate([
             'name' => [
@@ -90,8 +89,6 @@ class RegisteredUserController extends Controller
         Auth::login($user);
 
         $request->session()->regenerate();
-
-        $cartService->mergeGuestCartInto($user);
 
         return redirect()->route(
             'verification.notice'

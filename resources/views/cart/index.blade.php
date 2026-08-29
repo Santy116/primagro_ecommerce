@@ -243,41 +243,26 @@
                             </div>
                         </div>
 
-                        @guest
-                            <a
-                                href="{{ route('login') }}"
-                                class="mt-4 inline-flex h-11 w-full items-center justify-center rounded-xl bg-[#173c2a] px-5 text-sm font-bold text-white transition hover:bg-[#244f39]"
-                            >
-                                Masuk untuk Checkout
-                            </a>
+                        @if (Route::has('checkout.index'))
+    <a
+        href="{{ route('checkout.index') }}"
+        class="mt-4 inline-flex h-11 w-full items-center justify-center rounded-xl bg-[#173c2a] px-5 text-sm font-bold text-white transition hover:bg-[#244f39]"
+    >
+        Checkout
+    </a>
 
-                            <p class="mt-2 text-center text-xs font-medium leading-5 text-[#7b8c61]">
-                                Keranjang tetap tersimpan setelah Anda masuk.
-                            </p>
-                        @else
-                            @if (auth()->user()->role === 'pelanggan')
-                                @if (Route::has('checkout.index'))
-                                    <a
-                                        href="{{ route('checkout.index') }}"
-                                        class="mt-4 inline-flex h-11 w-full items-center justify-center rounded-xl bg-[#173c2a] px-5 text-sm font-bold text-white transition hover:bg-[#244f39]"
-                                    >
-                                        Checkout
-                                    </a>
-
-                                    <p class="mt-2 text-center text-xs font-medium leading-5 text-[#7b8c61]">
-                                        Stok dan ketersediaan produk akan diperiksa kembali.
-                                    </p>
-                                @else
-                                    <button
-                                        type="button"
-                                        disabled
-                                        class="mt-4 inline-flex h-11 w-full cursor-not-allowed items-center justify-center rounded-xl bg-[#dfe5d5] px-5 text-sm font-bold text-[#87917c]"
-                                    >
-                                        Checkout
-                                    </button>
-                                @endif
-                            @endif
-                        @endguest
+    <p class="mt-2 text-center text-xs font-medium leading-5 text-[#7b8c61]">
+        Stok dan ketersediaan produk akan diperiksa kembali.
+    </p>
+@else
+    <button
+        type="button"
+        disabled
+        class="mt-4 inline-flex h-11 w-full cursor-not-allowed items-center justify-center rounded-xl bg-[#dfe5d5] px-5 text-sm font-bold text-[#87917c]"
+    >
+        Checkout
+    </button>
+@endif
 
                         <form
                             method="POST"

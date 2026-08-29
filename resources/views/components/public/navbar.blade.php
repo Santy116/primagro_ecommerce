@@ -83,9 +83,9 @@
             </nav>
 
                 <div class="flex items-center gap-2 sm:gap-3">
-                            @if (! auth()->check() || $isPelanggan)
-                <x-public.cart-dropdown />
-            @endif
+                @if ($isPelanggan)
+                    <x-public.cart-dropdown />
+                @endif
 
             @if ($isPelanggan)
                 <x-notification-dropdown variant="public" />
