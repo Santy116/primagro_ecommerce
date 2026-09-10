@@ -102,6 +102,18 @@ Route::middleware([
         '/cart',
         [CartController::class, 'clear']
     )->name('cart.clear');
+
+    Route::get(
+        '/checkout',
+        [CheckoutController::class, 'index']
+    )->name('checkout.index');
+
+    Route::post(
+        '/checkout',
+        [CheckoutController::class, 'store']
+    )
+        ->middleware('verified')
+        ->name('checkout.store');
 });
 
 Route::get(
